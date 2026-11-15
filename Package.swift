@@ -62,16 +62,16 @@ let package = Package(
     .package(url: "https://github.com/pointfreeco/swift-tagged", from: "0.10.0"),
     .package(
       url: "https://github.com/pointfreeco/swift-structured-queries",
-      from: "0.22.0",
+      from: "0.38.0",
       traits: [
         .trait(name: "StructuredQueriesTagged", condition: .when(traits: ["SwiftUUIDV7Tagged"]))
       ]
     ),
-    .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.9.2"),
+    .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.17.1"),
     .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.0.0"),
     .package(
       url: "https://github.com/pointfreeco/sqlite-data",
-      from: "1.11.0",
+      from: "1.11.1",
       traits: [.trait(name: "SQLiteDataTagged", condition: .when(traits: ["SwiftUUIDV7Tagged"]))]
     )
   ],
