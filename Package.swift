@@ -116,14 +116,7 @@ let package = Package(
     .target(name: "CUUIDV7"),
     .testTarget(
       name: "UUIDV7Tests",
-      dependencies: [
-        "UUIDV7",
-        .product(
-          name: "DependenciesTestSupport",
-          package: "swift-dependencies",
-          condition: .when(traits: ["SwiftUUIDV7SQLiteData"])
-        )
-      ],
+      dependencies: ["UUIDV7"],
       swiftSettings: [
         .define(
           "SWIFT_UUIDV7_EXIT_TESTABLE_PLATFORM",
