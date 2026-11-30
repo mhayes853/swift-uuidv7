@@ -120,7 +120,8 @@ let package = Package(
         "UUIDV7",
         .product(
           name: "DependenciesTestSupport",
-          package: "swift-dependencies"
+          package: "swift-dependencies",
+          condition: .when(traits: ["SwiftUUIDV7SQLiteData"])
         )
       ],
       swiftSettings: [
