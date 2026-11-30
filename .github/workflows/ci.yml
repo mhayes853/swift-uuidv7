@@ -40,25 +40,15 @@ jobs:
         run: swift test --configuration ${{ matrix.config }} --enable-all-traits
       - name: Test Copy-Paste Installation
         run: swift test --package-path SmokeTests --configuration ${{ matrix.config }}
-
-  # NB: The IssueReportingTestSupport target of xctest-dynamic-overlay does not compile before
-  # Swift 6.2.3, and DependenciesTestSupport depends on it. Therefore, Xcode 26.0 (Swift 6.2.0)
-  # can only build the library, and cannot build the test suite.
-  macos-library:
-    name: macOS (Library Only)
-    runs-on: macos-26
-    strategy:
-      matrix:
-        xcode: ["26.0"]
-        config: ["debug", "release"]
-    steps:
-      - uses: actions/checkout@v4
-      - name: Select Xcode ${{ matrix.xcode }}
-        run: sudo xcode-select -s /Applications/Xcode_${{ matrix.xcode }}.app
-      - name: Build ${{ matrix.config }} library
-        run: swift build --target UUIDV7 --configuration ${{ matrix.config }} --enable-all-traits
-      - name: Test Copy-Paste Installation
-        run: swift test --package-path SmokeTests --configuration ${{ matrix.config }}
+      # NB: The IssueReportingTestSupport target of xctest-dynamic-overlay does not compile before
+      # Swift 6.2.3, and DependenciesTestSupport depends on it. Therefore, Xcode 26.0 (Swift 6.2.0)
+      # can only build the library, and cannot build the test suite.
+      - name: Select Xcode 26.0
+        run: sudo xcode-select -s /Applications/Xcode_26.0.app
+      - name: Build ${{ matrix.config }} library with Xcode 26.0
+        run: swift build --target UUIDV7 --configuration ${{ matrix.config }} --enable-all-traits --scratch-path .build-xcode-26.0
+      - name: Test Copy-Paste Installation with Xcode 26.0
+        run: swift test --package-path SmokeTests --configuration ${{ matrix.config }} --scratch-path .build-xcode-26.0-smoke
 
   linux:
     name: Linux
